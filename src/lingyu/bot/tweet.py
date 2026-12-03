@@ -51,6 +51,7 @@ from typing import Callable
 
 from PIL import Image, ImageDraw, ImageFont
 
+from . import net
 from .card import CardData
 
 # --------------------------------------------------------------------------- #
@@ -186,7 +187,7 @@ def _get(url: str, timeout: float) -> bytes:
         url,
         headers={"User-Agent": _UA, "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8"},
     )
-    with urllib.request.urlopen(request, timeout=timeout) as resp:
+    with net.urlopen(request, timeout) as resp:
         return resp.read()
 
 
@@ -349,7 +350,7 @@ def download_video(
         url, headers={"User-Agent": _UA, "Referer": "https://x.com/"}
     )
     try:
-        with urllib.request.urlopen(request, timeout=timeout) as resp:
+        with net.urlopen(request, timeout) as resp:
             declared = resp.headers.get("Content-Length")
             if limit and declared and int(declared) > limit:
                 log("warning", f"推文视频超过体积上限（{declared} 字节），已跳过")
